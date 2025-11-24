@@ -1,0 +1,151 @@
+:root{
+  --p1:#ff5f7e; --p2:#ff99ac; --white: #fff;
+  --glass: rgba(255,255,255,0.08);
+  --card-shadow: 0 18px 45px rgba(0,0,0,0.22);
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(160deg,var(--p1), var(--p2));
+  -webkit-font-smoothing:antialiased;
+  color: #2b0b19;
+  overflow:hidden;
+}
+
+/* decorations */
+/* Keep decor on top of background but beneath most UI controls where needed.
+   pointer-events:none ensures it doesn't capture clicks. */
+#decor{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:60; /* raised so hearts are visible above background but below important UI if needed */
+}
+
+/* stickers (left/right) */
+.sticker{position:absolute; width:92px; opacity:0.95; pointer-events:none; z-index:62}
+.sticker-left{left:18px; top:18vh; transform: rotate(-8deg); animation: stickerFloat 6s ease-in-out infinite}
+.sticker-right{right:18px; bottom:12vh; transform: rotate(6deg); animation: stickerFloat 5s ease-in-out infinite}
+
+/* container & screens */
+.wrap{height:100vh; display:flex; align-items:center; justify-content:center; position:relative; z-index:3}
+.screen{width:100%; height:100vh; display:none; align-items:center; justify-content:center; padding:30px}
+.screen.active{display:flex}
+
+/* cards */
+.card{
+  width:min(820px, 94%);
+  max-width:920px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.04));
+  padding:28px;
+  border-radius:18px;
+  box-shadow: var(--card-shadow);
+  text-align:center;
+  position:relative;
+  color:var(--white);
+  backdrop-filter: blur(6px);
+}
+
+/* intro */
+.balloon-emoji{font-size:34px; animation: float 3s ease-in-out infinite}
+.big-title{font-size:40px; margin:8px 0 4px; font-weight:800}
+.lead{opacity:0.95; margin-bottom:14px; font-weight:600}
+
+/* buttons */
+.btn{border:0; padding:10px 16px; border-radius:999px; cursor:pointer; font-weight:700; font-family:inherit}
+.primary{background:#fff; color:#ff3d6f; box-shadow: 0 8px 20px rgba(0,0,0,0.12)}
+.ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.12)}
+
+/* envelope styles */
+.env-wrap{width:420px; max-width:86%; cursor:pointer; transition: transform .45s ease}
+.envelope-svg{width:100%}
+.env-wrap.open { transform: translateY(-18px) }
+#flap{transform-origin:160px 92px; transition: transform .6s cubic-bezier(.22,.9,.34,1)}
+.env-wrap.open #flap{transform: translateY(-46px) rotateX(180deg)}
+
+/* cards for mail / letter / gallery */
+.mail-card .mail-title{font-size:28px; margin-bottom:6px}
+.letter-card{padding:26px}
+.letter-head{font-size:22px; margin:4px 0 10px; font-weight:700}
+.letter-body{background:rgba(255,255,255,0.06); padding:18px; border-radius:12px; min-height:140px; display:flex; align-items:center; justify-content:center}
+
+/* gallery thumbs */
+.thumbs{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+.thumb, .video-thumb{width:140px; height:100px; border-radius:10px; object-fit:cover; cursor:pointer; border:2px solid rgba(255,255,255,0.06); display:inline-flex; align-items:center; justify-content:center; background:#0000002a}
+.thumb:hover, .video-thumb:hover{transform:translateY(-6px); transition:all .22s}
+.video-thumb svg{width:48px; height:48px; opacity:0.95}
+.video-thumb small{display:block; color:#fff; font-size:12px; margin-top:6px}
+
+/* lightbox */
+.lightbox{position:fixed; inset:0; background:rgba(0,0,0,0.78); display:flex; align-items:center; justify-content:center; z-index:40}
+.hidden{display:none}
+.lb-content{max-width:90vw; max-height:80vh; display:flex; align-items:center; justify-content:center; position:relative}
+.lb-content img, .lb-content video{max-width:100%; max-height:80vh; border-radius:12px; box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.lb-close{position:fixed; top:24px; right:24px; z-index:41; background:transparent; color:#fff; border:0; font-size:22px}
+.lb-nav{position:fixed; top:50%; transform:translateY(-50%); background:transparent; color:#fff; border:0; font-size:28px; z-index:41}
+#lbPrev{left:18px} #lbNext{right:18px}
+
+/* responsive */
+@media (max-width:640px){
+  .card{padding:18px}
+  .big-title{font-size:28px}
+  .env-wrap{width:320px}
+}
+
+/* animations */
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes stickerFloat{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+
+/* typewriter single-line */
+.typewriter { display:inline-block; white-space:nowrap; overflow:hidden; border-right:3px solid rgba(255,255,255,0.85); padding-right:6px; animation: caret 1s steps(1) infinite; }
+@keyframes caret {50% {border-color: transparent;}}
+
+/* multi-line typewriter (letter) */
+.typewriter-multi{white-space:pre-wrap; text-align:left; font-size:17px; line-height:1.45; max-width:680px}
+
+/* ---------------- Emoji Floating Hearts ----------------
+   These styles control emoji hearts (not the old clip-path shapes).
+   Each heart uses CSS variables set dynamically by JS:
+     --drift: horizontal drift in px (e.g. "120px" or "-80px")
+     --duration: animation duration (e.g. "5s")
+*/
+.float-heart {
+  position: absolute;
+  bottom: -20px;             /* spawn just below the viewport */
+  left: 0;                   /* JS will set left */
+  pointer-events: none;
+  font-size: 26px;           /* JS will override size */
+  will-change: transform, opacity;
+  z-index: 70;               /* above cards/background */
+  animation-name: heartFloatEmoji;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  /* fallbacks for variables (JS sets actual values) */
+  --drift: 80px;
+  --duration: 5s;
+  animation-duration: var(--duration);
+}
+
+/* horizontal + vertical movement: uses CSS var --drift (px) */
+@keyframes heartFloatEmoji {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(-40vh) translateX(calc(var(--drift) * 0.4)) rotate(8deg) scale(1.05);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translateY(-80vh) translateX(calc(var(--drift) * -0.25)) rotate(-6deg) scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(calc(var(--drift) * 0.6)) rotate(3deg) scale(1.25);
+    opacity: 0;
+  }
+}
